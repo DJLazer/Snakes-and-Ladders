@@ -40,7 +40,7 @@ char *get_board()
  */		
 }
 
-void print_board(int* positions, int players)
+void print_board(int* positions, int player_count, int turn)
 {	
 	// board size:  210
 	char board[] = {
@@ -57,18 +57,19 @@ void print_board(int* positions, int players)
 	};
 	
 	// player position, converted from 10x10 game grid to 21x10 formatted grid
-	for (int i = 0; i < players; i++) {
+	for (int i = player_count - 1; i >= 0; i--) {
 		board[21 * (positions[i] / 10) + 2 * (positions[i] % 10) + 1] = 49 + i;
 	}
+	board[21 * (positions[turn] / 10) + 2 * (positions[turn] % 10) + 1] = 49 + (turn);
 	
 	for (int i = 0; i < 210; i++) {
 		printf("%c", board[i]);
 	}
 	
-	for (int i = 0; i < players; i++) {
-		printf("player %d pos: %d\n\n", 
-				i + 1, 
-				(90 - (positions[i] - positions[i] % 10)) + (positions[i] % 10));
-	}
+//	for (int i = 0; i < player_count; i++) {
+//		printf("player %d pos: %d\n\n", 
+//				i + 1, 
+//				(90 - (positions[i] - positions[i] % 10)) + (positions[i] % 10));
+//	}
 }
 
