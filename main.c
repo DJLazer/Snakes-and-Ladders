@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include "test.h"
+#include "board_library.h"
 
 int main()
 {
-	test_print();
+	print_board(0);
 
 	return 0;
 }
