@@ -3,16 +3,18 @@
 
 #define BOARD_SIZE 100
 
-char *get_board()
+#define NO_JUMP -1
+
+int *get_board()
 {
-	char *board = malloc(BOARD_SIZE * sizeof(int));
+	int *board = malloc(BOARD_SIZE * sizeof(int));
 
 	if (board == NULL) {
 		return NULL;
 	}
 
 	for (int i = 0; i < BOARD_SIZE; i++) {
-		board[i] = 'x';
+		board[i] = NO_JUMP;
 	}
 	
 	board[17] = 25;

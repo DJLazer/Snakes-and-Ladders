@@ -1,42 +1,44 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "game_loop_library.h"
 
 #define BOARD_SIZE 100
 
-int move(char *board, int pos, int amount)
+#define NO_JUMP -1
+
+MoveResult move(const int *board, int pos, int amount)
 {
-	int new_pos;
+	MoveResult move_result;
 
         if (pos < 10 && pos + amount >= 9) { // Win
-                return 9;
-        } else if (pos % 10 + amount >= 10) { // Wrap around upwards
-                new_pos = pos + amount - 20;
+		move_result.new_pos = 9;
+		move_result.move_type = MOVE_WIN;
+                return move_result;
+		
+        } else if (pos % 10 + amount >= 10) { // Wrap
+                move_result.new_pos = pos + amount - 20;
         } else {
-		new_pos = pos + amount;
+		move_result.new_pos = pos + amount;
 	}
 
-	if (pos > BOARD_SIZE - 1) {
-		return -1;
-	}
+	char cur = board[move_result.new_pos];
 
-	char cur = board[new_pos];
-
-	if (cur != 'x') {
-		if ((int)cur > new_pos) {
-			printf("Snake!\n");
+	if (cur != NO_JUMP) {
+		if ((int)cur > move_result.new_pos) {
+			move_result.move_type = MOVE_SNAKE;
 		} else {
-			printf("Ladder!\n");
+			move_result.move_type = MOVE_LADDER;
 		}
-		return cur;
+		move_result.new_pos = cur;
+		return move_result;
 	}
-
-        return new_pos;
+	
+	move_result.move_type = MOVE_NORMAL;
+        return move_result;
 }
 
 int roll()
 {
-	srand((unsigned)time(NULL));
-	
 	return rand() % 6 + 1;
 }
